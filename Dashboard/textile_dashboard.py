@@ -41,7 +41,7 @@ RECIPIENTS = [
     "Plant Security Officer",
     "Maintenance Engineer",
 ]
-ALERT_EMAIL_TO = os.getenv("TEXTILE_ALERT_EMAIL", "anushaprivateone@gmail.com")
+ALERT_EMAIL_TO = os.getenv("TEXTILE_ALERT_EMAIL", "your-email@gmail.com")
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587
 
@@ -113,7 +113,7 @@ def send_incident_email(incident: dict[str, Any]) -> str:
 
     sender = os.getenv(
         "TEXTILE_GMAIL_ADDRESS",
-        "anushaprivateone@gmail.com"
+        "your-email@gmail.com"
     )
     app_password = os.getenv(
         "TEXTILE_GMAIL_APP_PASSWORD", ""
@@ -533,7 +533,7 @@ PAGE = r'''<!doctype html>
 
 <section class="panel"><h3>Signal history</h3><div class="desc">Recent samples received over UART (not a high-frequency oscilloscope trace)</div><canvas id="signalChart" class="chart" width="600" height="170"></canvas><div class="chartLegend"><span><i class="legendDot" style="background:#2368a2"></i>Raw PWM</span><span><i class="legendDot" style="background:#12a86b"></i>Safe PWM</span><span><i class="legendDot" style="background:#dc3545"></i>Fault</span></div></section>
 
-<section class="panel"><div class="sectionHead"><div><h3>Incident notification history</h3><div class="desc">Locally recorded FPGA fault transitions</div></div><span class="tag" id="incidentCount">0 INCIDENTS</span></div><div id="incidentList" class="incidentList"><div class="empty">No incidents recorded.</div></div><div class="notice">Bell notifications are stored locally. Gmail alerts are sent to anushaprivateone@gmail.com when TEXTILE_GMAIL_APP_PASSWORD is configured; dispatch status appears in each incident.</div></section>
+<section class="panel"><div class="sectionHead"><div><h3>Incident notification history</h3><div class="desc">Locally recorded FPGA fault transitions</div></div><span class="tag" id="incidentCount">0 INCIDENTS</span></div><div id="incidentList" class="incidentList"><div class="empty">No incidents recorded.</div></div><div class="notice">Bell notifications are stored locally. Gmail alerts are sent to your-email@gmail.com when TEXTILE_GMAIL_APP_PASSWORD is configured; dispatch status appears in each incident.</div></section>
 </main>
 
 <section class="panel section"><div class="sectionHead"><div><h3>Security event log</h3><div class="desc">Mode changes, fault transitions, and serial connection events</div></div><span class="tag">LIVE EVENTS</span></div><div id="eventList" class="eventList"><div class="empty">Waiting for FPGA messages…</div></div></section>
